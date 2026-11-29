@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101412"><title>叶脉行情 · 股票查询台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head><body>
+<header><div class="topbar"><a class="brand" href="/" aria-label="叶脉行情首页"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i><strong>叶脉行情</strong><span>TICKLEAF</span></a><nav><a href="/" aria-current="page">行情终端</a><a href="/repository/">项目源码</a></nav><span class="mock"><i></i>模拟行情</span></div></header>
+<main>
+<section class="intro"><div><p class="date" id="session-date">交易日快照</p><h1>个股行情</h1></div>
+<form id="search"><label class="sr" for="symbol">股票代码</label><span class="magnifier" aria-hidden="true"></span><input id="symbol" placeholder="输入股票代码，如 NVDA" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit">查询</button></form></section>
+<p id="notice" role="status" aria-live="polite" hidden></p>
+<div class="workspace">
+<article class="quote panel" aria-label="行情详情" aria-busy="true">
+<div class="quote-top"><div><div class="asset"><h2 id="ticker">—</h2><span id="exchange" class="exchange">—</span></div><p id="asset-name" class="company">正在加载行情…</p></div><span class="currency" id="currency">—</span></div>
+<div class="price-row"><strong id="price">—</strong><span id="movement" class="movement">—</span></div>
+<div class="plot-head"><h3 id="chart-title">分时走势</h3><div class="switch" aria-label="图表指标"><button type="button" data-view="price" aria-pressed="true">价格</button><button type="button" data-view="volume" aria-pressed="false">成交量</button></div></div>
+<figure><div class="plot"><canvas id="chart" tabindex="0" role="img" aria-label="分时图，左右方向键查看各时点"></canvas><output class="tooltip" id="tip" hidden></output></div><figcaption><span><i class="legend"></i><span id="legend">成交价格</span></span><span id="zone">—</span></figcaption></figure>
+<dl class="stats"><div><dt>今开</dt><dd id="open">—</dd></div><div><dt>最高</dt><dd id="high">—</dd></div><div><dt>最低</dt><dd id="low">—</dd></div><div><dt>昨收</dt><dd id="previousClose">—</dd></div></dl>
+</article>
+<aside class="panel"><div class="list-head"><h2>样本行情</h2><span id="count">—</span></div><div class="columns"><span>名称 / 代码</span><span>价格 / 涨跌幅</span></div><div id="watch" aria-label="可查询的样本股票"></div><div class="note"><span class="info">i</span><p>点击样本切换股票。所有报价均为固定交易日的模拟数据。</p></div></aside>
+</div>
+<footer><span><i class="footer-line"></i>叶脉行情</span><span id="foot-date">模拟数据集</span></footer></main></body></html>
