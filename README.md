@@ -12,7 +12,7 @@
 安装 Node.js 20.11 或更高版本。Git 用于克隆和生成源码镜像。项目无第三方运行依赖。
 
 ```sh
-git clone https://tickleaf-desk-7k4m.summer111.chatgpt.site/repository.git tickleaf
+git clone https://github.com/SummerHu666/tickleaf-stock-desk.git tickleaf
 cd tickleaf
 npm start
 ```
