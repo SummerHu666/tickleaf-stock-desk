@@ -1,0 +1,25 @@
+.ann-page .intro { align-items: center; padding-bottom: 9px; }
+.intro-note,.text-note,.detail-meta { color: var(--muted); margin: 7px 0 0; font-size: .89rem; }
+.source-link { color: var(--accent); margin-left: auto; font-size: .84rem; white-space: nowrap; }
+.examples { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; color: var(--muted); font-size: .84rem; }
+.examples button { border: 1px solid var(--rule); background: var(--panel); color: var(--fg); border-radius: 22px; padding: 3px 10px; }
+.examples button:hover { border-color: var(--accent); }
+.result-status { color: var(--accent); margin: 12px 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 7px; background: #1b251d; font-size: .88rem; }
+.ann-results { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.8fr); gap: 15px; margin-bottom: 24px; }
+.ann-results h2 { margin: 0; font-size: 1.15rem; }
+.ann-results aside h2 { padding: 15px; border-bottom: 1px solid var(--rule); }
+#items { max-height: 539px; overflow: auto; }
+.ann-item { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--fg); padding: 10px 14px; text-align: left; }
+.ann-item[aria-pressed=true] { background: #283727; box-shadow: inset 3px 0 var(--accent); }
+.ann-item:hover { background: #263025; }
+.ann-item b { font-size: .85rem; font-weight: 600; }
+.ann-item small { display: block; color: var(--muted); line-height: 1.35; font-size: .76rem; }
+.ann-detail { padding: 18px; min-width: 0; }
+.ann-detail h2 { margin: 5px 0 6px; overflow-wrap: anywhere; }
+.detail-meta { margin: 0; }
+.pdf-link { color: var(--accent); text-decoration: underline; font-size: .87rem; text-underline-offset: 3px; }
+.comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.comparison h3 { font-size: .93rem; margin-bottom: 7px; }
+.comparison pre { margin: 0; padding: 11px; border: 1px solid var(--rule); border-radius: 7px; background: #101612; color: #dde8d9; font: .84rem/1.65 Consolas, "Microsoft YaHei UI", monospace; white-space: pre-wrap; overflow-wrap: anywhere; height: 372px; overflow: auto; }
+@media(max-width:850px){.source-link{display:none}.ann-results{grid-template-columns:minmax(185px,1fr) minmax(0,2.8fr)}}
+@media(max-width:680px){.ann-results,.comparison{grid-template-columns:minmax(0,1fr)} #items{max-height:220px}.comparison pre{height:260px}.ann-page .topbar nav a{display:flex}.ann-page .intro form{margin-top:14px}}

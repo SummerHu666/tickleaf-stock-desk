@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412"><title>公司公告 · 叶脉行情</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/announcements.css">
+  <script type="module" src="/announcements.js"></script>
+</head>
+<body class="ann-page">
+<header><div class="topbar"><a class="brand" href="/"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i><strong>叶脉行情</strong><span>TICKLEAF</span></a>
+  <nav><a href="/">行情终端</a><a href="/announcements" aria-current="page">公司公告</a><a href="https://github.com/SummerHu666/tickleaf-stock-desk">项目源码</a></nav>
+  <a class="source-link" href="https://www.cninfo.com.cn/" target="_blank" rel="noopener noreferrer">数据来源 · 巨潮资讯网</a>
+</div></header>
+<main>
+  <section class="intro"><div><h1>A 股公司公告</h1><p class="intro-note">检索近 90 天的上市公司公告，查看 PDF 首页提取与清洗结果。</p></div>
+    <form id="lookup"><label class="sr" for="query">股票代码或关键词</label><span class="magnifier" aria-hidden="true"></span><input id="query" placeholder="如 300750 或 回购" maxlength="60" required><button type="submit">检索公告</button></form>
+  </section>
+  <p class="examples">试试 <button type="button" data-query="300750">300750 宁德时代</button><button type="button" data-query="宁德时代">宁德时代</button><button type="button" data-query="回购">回购</button></p>
+  <p id="status" class="result-status" role="status">输入代码或关键词开始检索。</p>
+  <section class="ann-results" id="results" hidden>
+    <aside class="panel"><h2>公告列表</h2><div id="items" aria-label="公告"></div></aside>
+    <article class="panel ann-detail">
+      <p class="detail-meta" id="detail-meta"></p><h2 id="detail-title"></h2>
+      <a id="pdf-link" class="pdf-link" target="_blank" rel="noopener noreferrer">查看原始 PDF</a>
+      <div class="comparison">
+        <div><h3>原始采集文本</h3><pre id="raw"></pre></div>
+        <div><h3>清洗后文本</h3><pre id="clean"></pre></div>
+      </div>
+      <p id="text-note" class="text-note"></p>
+    </article>
+  </section>
+</main>
+</body></html>

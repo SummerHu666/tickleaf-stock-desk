@@ -1,9 +1,14 @@
 import http from "node:http";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { mkdirSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { quoteApi } from "../backend/api.mjs";
 import { serveAsset } from "../backend/static.mjs";
 import { frontendAssets, repositoryAssets } from "./assets.mjs";
+import { collectAnnouncements, createAnnouncementApi } from "../backend/announcements.mjs";
+import { sqliteStore } from "../backend/announcement-store.mjs";
+import { extractFirstPage } from "../backend/pdf-text.mjs";
 
 const host = "127.0.0.1";
 function listen(handler, port) {
@@ -21,10 +26,18 @@ function listen(handler, port) {
   });
   return new Promise((ok, fail) => server.once("error", fail).listen(port, host, () => ok(server)));
 }
-export async function start({ port = 4173, apiPort = 0 } = {}) {
+export async function start({ port = 4173, apiPort = 0, dbPath = ":memory:", collect } = {}) {
   const assets = frontendAssets();
   let repository;
-  const api = await listen(quoteApi, apiPort);
+  if (dbPath !== ":memory:") mkdirSync(dirname(dbPath), { recursive: true });
+  const database = new DatabaseSync(dbPath);
+  const announcements = createAnnouncementApi(sqliteStore(database),
+    collect ?? (query => collectAnnouncements(query, { extract: extractFirstPage })));
+  let api;
+  try {
+    api = await listen(request => new URL(request.url).pathname === "/api/announcements"
+      ? announcements(request) : quoteApi(request), apiPort);
+  } catch (error) { database.close(); throw error; }
   const apiUrl = "http://" + host + ":" + api.address().port;
   let web;
   try {
@@ -37,13 +50,17 @@ export async function start({ port = 4173, apiPort = 0 } = {}) {
       }
       return serveAsset(request, assets);
     }, port);
-  } catch (error) { api.close(); throw error; }
+  } catch (error) { api.close(); database.close(); throw error; }
   const webUrl = "http://" + host + ":" + web.address().port;
-  const stop = () => Promise.all([web, api].map(server => new Promise(ok => server.close(ok))));
+  const stop = async () => {
+    await Promise.all([web, api].map(server => new Promise(ok => server.close(ok))));
+    database.close();
+  };
   return { webUrl, apiUrl, stop };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const service = await start({ port: Number(process.env.PORT || 4173), apiPort: Number(process.env.API_PORT || 0) });
+  const service = await start({ port: Number(process.env.PORT || 4173), apiPort: Number(process.env.API_PORT || 0),
+    dbPath: process.env.ANNOUNCEMENT_DB || "data/announcements.sqlite" });
   console.log("Frontend " + service.webUrl + "\nBackend  " + service.apiUrl);
   for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () => service.stop());
 }

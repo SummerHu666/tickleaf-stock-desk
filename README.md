@@ -4,20 +4,29 @@
 
 ## 在线查看
 
-- [行情终端](https://tickleaf-desk-7k4m.summer111.chatgpt.site/)
+- [行情终端公开演示（基础版）](https://tickleaf-desk-7k4m.summer111.chatgpt.site/)
 - [只读 Git 仓库与源码浏览](https://tickleaf-desk-7k4m.summer111.chatgpt.site/repository/)
 
 ## 本机运行
 
-安装 Node.js 20.11 或更高版本。Git 用于克隆和生成源码镜像。项目无第三方运行依赖。
+安装 Node.js 22.13 或更高版本。Git 用于克隆和生成源码镜像。
 
 ```sh
 git clone https://github.com/SummerHu666/tickleaf-stock-desk.git tickleaf
 cd tickleaf
+npm ci
 npm start
 ```
 
 浏览器打开 http://127.0.0.1:4173 。启动器同时监听独立的前端端口及后端端口，终端会打印两个地址。前端的同源代理将 `/api/` 请求转发到后端。使用 `PORT` 和 `API_PORT` 可以覆盖端口。Ctrl+C 停止服务。
+
+## A 股公司公告
+
+在导航栏点「公司公告」，输入 `300750`、`宁德时代` 或 `回购`。后端从[巨潮资讯网](https://www.cninfo.com.cn/)获取近 90 天的首批公告，最多处理上游返回的 30 条。六位代码按证券代码精确过滤，关键词由上游匹配。页面按披露时间排序，并保留每条公告的原始 PDF 链接。
+
+后端尝试提取排序最前的三份 PDF 首页正文，最多保存每份 3,000 字符。其余记录展示采集的标题，公司名和披露时间。清洗去除检索高亮、零宽字符和多余空白，并解码常见 HTML 实体。按公告 ID 以及「代码、披露日、规范化标题」去重。检索结果和公告记录事务写入 `data/announcements.sqlite`，已有结果在十分钟内直接从数据库读取，上游故障时可展示上次入库结果。默认数据库文件随本地运行创建，`ANNOUNCEMENT_DB` 可覆盖路径。
+
+接口为 `GET /api/announcements?q=300750`。返回抓取时刻、来源状态、去重数、代码、日期、原始及清洗标题/正文和原文链接。Node.js 24 在配置了 `HTTPS_PROXY` 的环境可通过 `NODE_USE_ENV_PROXY=1` 让出站请求使用系统提供的代理。
 
 ## 接口与验证
 
@@ -28,4 +37,4 @@ npm start
 
 ## 源码与部署
 
-前端位于 `frontend/`，后端行情逻辑位于 `backend/api.mjs`。本地启动器与打包脚本位于 `scripts/`。运行 `npm run build` 生成 `dist/server/index.js`，可部署到支持 Fetch 的 ES-module Worker 平台。云端由同一个 Worker 分发前端静态资源及独立 JSON 接口。发布时同步生成可匿名克隆的只读 Git 镜像。
+前端位于 `frontend/`，行情和公告后端位于 `backend/`。运行 `npm run build` 生成 ES Module Worker `dist/server/index.js`。Worker 的公告功能需要名为 `DB` 的 D1 绑定，迁移脚本位于 `drizzle/0000_announcements.sql`。本地版通过 `npm start` 使用 SQLite。

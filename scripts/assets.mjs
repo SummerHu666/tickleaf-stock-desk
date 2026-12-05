@@ -11,15 +11,16 @@ function filesUnder(dir, base = "") {
     return entry.isDirectory() ? filesUnder(dir, path) : entry.isFile() ? [path] : [];
   });
 }
-const sourceFiles = ["README.md", "package.json", ".gitignore", ".openai/hosting.json",
-  ...["frontend", "backend", "scripts", "test"].flatMap(dir => filesUnder(root, dir))];
+const sourceFiles = ["README.md", "package.json", "package-lock.json", ".gitignore", ".openai/hosting.json",
+  ...["frontend", "backend", "scripts", "test", "drizzle"].flatMap(dir => filesUnder(root, dir))];
 const mime = { html: "text/html", css: "text/css", js: "text/javascript" };
 const utf = type => type + "; charset=utf-8";
 
 export function frontendAssets() {
   const result = {};
   for (const path of filesUnder(root, "frontend")) {
-    const key = path === "frontend/index.html" ? "/" : path.slice("frontend".length);
+    const key = path === "frontend/index.html" ? "/" : path === "frontend/announcements.html"
+      ? "/announcements" : path.slice("frontend".length);
     result[key] = [utf(mime[path.split(".").pop()]), readFileSync(join(root, path), "utf8")];
   }
   return result;
