@@ -11,6 +11,8 @@
 
 安装 Node.js 22.13 或更高版本。Git 用于克隆和生成源码镜像。
 
+Windows 上可解压源码 ZIP，并双击 `Start-Tickleaf.cmd`。首次启动会安装依赖。看到 `Frontend` 地址后，打开 [完整版公告页](http://127.0.0.1:4173/announcements?q=300750)，使用期间保持启动窗口开启。重启电脑或关闭启动窗口后，可再次双击启动。
+
 ```sh
 git clone https://github.com/SummerHu666/tickleaf-stock-desk.git tickleaf
 cd tickleaf
