@@ -6,7 +6,7 @@
 
 本地 Node 和 Worker 的 GET /api/market?code=300750 接口请求约 320 个交易日，校验日期及高低价，按收盘价计算 MA5、MA10、MA20 和布林带（20 日均值 ± 两倍总体标准差），窗口不足时留空。MACD 取首日收盘价初始化 EMA12、EMA26，DIF 为两者之差，DEA 为 DIF 的 EMA9，柱值为 2 × (DIF − DEA)。缓存五分钟，失败时标明缓存或快照。
 
-GitHub Pages 是静态部署，浏览器直连腾讯证券并复用后端的计算模块。网络异常时可浏览八只股票的后端历史快照。公告页为已有存档，动态采集请运行本机版。运行 node scripts/snapshot.mjs 更新快照。在含 gh-pages 历史的完整克隆中运行 node scripts/pages.mjs 生成 dist/pages，发布其内容到 gh-pages 根目录。
+GitHub Pages 是静态部署，浏览器直连腾讯证券并复用后端的计算模块。网络异常时可浏览八只股票的后端历史快照。公告页为已有存档，动态采集请运行本机版。运行 node scripts/snapshot.mjs 更新快照。运行 node scripts/pages.mjs 生成 dist/pages，发布其内容到 gh-pages 根目录。
 
 ## 本机运行
 
