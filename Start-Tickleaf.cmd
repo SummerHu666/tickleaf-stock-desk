@@ -11,12 +11,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist "node_modules\unpdf\package.json" (
+if not exist "node_modules\echarts\package.json" (
   echo Installing project dependencies...
   call npm ci
   if errorlevel 1 goto failed
 )
-echo Open http://127.0.0.1:4173/announcements?q=300750
+echo Open http://127.0.0.1:4173/?code=300750
 echo Keep this window open while using Tickleaf. Press Ctrl+C to stop.
 node scripts/start.mjs
 if errorlevel 1 goto failed

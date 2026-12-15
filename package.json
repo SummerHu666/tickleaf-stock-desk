@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs"
   },
   "dependencies": {
+    "echarts": "6.0.0",
     "unpdf": "2.2.3"
   },
   "devDependencies": {

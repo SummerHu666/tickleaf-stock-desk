@@ -1,3 +1,4 @@
+import { marketApi } from "../backend/market.mjs";
 import http from "node:http";
 import { dirname, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -35,7 +36,7 @@ export async function start({ port = 4173, apiPort = 0, dbPath = ":memory:", col
     collect ?? (query => collectAnnouncements(query, { extract: extractFirstPage })));
   let api;
   try {
-    api = await listen(request => new URL(request.url).pathname === "/api/announcements"
+    api = await listen(request => new URL(request.url).pathname === "/api/market" ? marketApi(request) : new URL(request.url).pathname === "/api/announcements"
       ? announcements(request) : quoteApi(request), apiPort);
   } catch (error) { database.close(); throw error; }
   const apiUrl = "http://" + host + ":" + api.address().port;

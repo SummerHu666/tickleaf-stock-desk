@@ -1,17 +1,18 @@
 # 叶脉行情 Tickleaf
 
-股票代码查询的前后端分离演示。输入代码后，浏览器向后端请求 JSON，展示价格、涨跌幅、日内统计及五分钟序列。固定模拟日为 2025-06-18，所有报价和成交量均为构造数据。
+[打开交互式日线看板](https://summerhu666.github.io/tickleaf-stock-desk/?code=300750) · [公告存档](https://summerhu666.github.io/tickleaf-stock-desk/announcements.html?q=300750)
 
-## 在线查看
+输入沪深 A 股代码（例如 300750、600000）查询腾讯证券前复权日线。ECharts 联动展示 K 线、成交量（手）和 MACD，支持缩放、拖动、切换周期及指标。最新交易日在盘中可能尚未收盘，页面按查询更新。热门个股初始使用存档，点击后重新请求。
 
-- [行情终端公开演示（基础版）](https://tickleaf-desk-7k4m.summer111.chatgpt.site/)
-- [只读 Git 仓库与源码浏览](https://tickleaf-desk-7k4m.summer111.chatgpt.site/repository/)
+本地 Node 和 Worker 的 GET /api/market?code=300750 接口请求约 320 个交易日，校验日期及高低价，按收盘价计算 MA5、MA10、MA20 和布林带（20 日均值 ± 两倍总体标准差），窗口不足时留空。MACD 取首日收盘价初始化 EMA12、EMA26，DIF 为两者之差，DEA 为 DIF 的 EMA9，柱值为 2 × (DIF − DEA)。缓存五分钟，失败时标明缓存或快照。
+
+GitHub Pages 是静态部署，浏览器直连腾讯证券并复用后端的计算模块。网络异常时可浏览八只股票的后端历史快照。公告页为已有存档，动态采集请运行本机版。运行 node scripts/snapshot.mjs 更新快照。在含 gh-pages 历史的完整克隆中运行 node scripts/pages.mjs 生成 dist/pages，发布其内容到 gh-pages 根目录。
 
 ## 本机运行
 
 安装 Node.js 22.13 或更高版本。Git 用于克隆和生成源码镜像。
 
-Windows 上可解压源码 ZIP，并双击 `Start-Tickleaf.cmd`。首次启动会安装依赖。看到 `Frontend` 地址后，打开 [完整版公告页](http://127.0.0.1:4173/announcements?q=300750)，使用期间保持启动窗口开启。重启电脑或关闭启动窗口后，可再次双击启动。
+Windows 上可解压源码 ZIP，并双击 `Start-Tickleaf.cmd`。首次启动会安装依赖。看到 `Frontend` 地址后，打开 [行情看板](http://127.0.0.1:4173/) 或 [完整版公告页](http://127.0.0.1:4173/announcements?q=300750)，使用期间保持启动窗口开启。重启电脑或关闭启动窗口后，可再次双击启动。
 
 ```sh
 git clone https://github.com/SummerHu666/tickleaf-stock-desk.git tickleaf
@@ -30,7 +31,7 @@ npm start
 
 接口为 `GET /api/announcements?q=300750`。返回抓取时刻、来源状态、去重数、代码、日期、原始及清洗标题/正文和原文链接。Node.js 24 在配置了 `HTTPS_PROXY` 的环境可通过 `NODE_USE_ENV_PROXY=1` 让出站请求使用系统提供的代理。
 
-## 接口与验证
+## 原模拟演示接口与验证（/demo.html）
 
 - `GET /api/symbols` 返回六只样本股票及迷你走势图数据。
 - `GET /api/quote?symbol=NVDA` 返回报价、昨收、涨跌幅及各时点的价格与成交量。代码忽略首尾空白和英文大小写。合法但未收录的代码返回 404，格式错误返回 400。
@@ -40,3 +41,4 @@ npm start
 ## 源码与部署
 
 前端位于 `frontend/`，行情和公告后端位于 `backend/`。运行 `npm run build` 生成 ES Module Worker `dist/server/index.js`。Worker 的公告功能需要名为 `DB` 的 D1 绑定，迁移脚本位于 `drizzle/0000_announcements.sql`。本地版通过 `npm start` 使用 SQLite。
+
