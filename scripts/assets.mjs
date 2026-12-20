@@ -13,7 +13,7 @@ function filesUnder(dir, base = "") {
 }
 const sourceFiles = ["Start-Tickleaf.cmd", "README.md", "package.json", "package-lock.json", ".gitignore", ".openai/hosting.json",
   ...["frontend", "backend", "scripts", "test", "drizzle"].flatMap(dir => filesUnder(root, dir))];
-const mime = { json: "application/json", html: "text/html", css: "text/css", js: "text/javascript" };
+const mime = { mjs: "text/javascript", json: "application/json", html: "text/html", css: "text/css", js: "text/javascript" };
 const utf = type => type + "; charset=utf-8";
 
 export function frontendAssets() {

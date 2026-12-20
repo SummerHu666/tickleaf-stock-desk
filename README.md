@@ -1,3 +1,9 @@
+# 第四阶段 · 场内外综合分析
+
+在项目根目录执行 `node frontend/fusion.mjs 300750 2026-12-04`，无需安装依赖即可用归档数据复现同名报告。执行 `node --test test/fusion.test.mjs` 测试核心模块。使用 Node.js 22.13 或更高版本。
+
+运行 npm ci 和 npm start 后打开 http://127.0.0.1:4173/fusion.html 。历史快照默认使用公告采集日前最后一个已收盘交易日。可切换本地接口模式查询实时采集结果。无匹配公告时不输出双源指数。[在线综合研判](https://summerhu666.github.io/tickleaf-stock-desk/fusion.html?code=300750) 使用历史快照，支持宁德时代和贵州茅台。[查看宁德时代样例报告](./300750-2026-12-04-fusion.md)。
+
 # 叶脉行情 Tickleaf
 
 [打开交互式日线看板](https://summerhu666.github.io/tickleaf-stock-desk/?code=300750) · [公告存档](https://summerhu666.github.io/tickleaf-stock-desk/announcements.html?q=300750)
