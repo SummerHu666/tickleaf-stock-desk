@@ -1,7 +1,7 @@
 import {mkdirSync,copyFileSync,readFileSync,writeFileSync} from 'node:fs';
 const dest='dist/pages/';
 mkdirSync(dest,{recursive:true});
-for (const file of ['series.js','market.js','market.css','snapshot.json',
+for (const file of ['debate.js','debate-samples.js','event-chart.js','review.css','series.js','market.js','market.css','snapshot.json',
   'announcements.js','announcements.css','announcements.json'])
   copyFileSync('frontend/'+file,dest+file);
 // Publish both modules with the same JavaScript MIME type on static hosts.

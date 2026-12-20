@@ -1,3 +1,4 @@
+import {debate,roles} from './debate.js';
 // Tickleaf · pure functions shared by browser and Node.js
 const local = stamp => new Date(Date.parse(stamp) + 8*3600000).toISOString().slice(0,16).replace('T',' ');
 const clamp = x => Math.max(-1, Math.min(1,x));
@@ -69,6 +70,7 @@ export function analyze(market,news,asOf) {
 
 export function report(a) {
   const {market,events,last,first,base,trend,ret,volume,factors,T,M,S,cutoff,verdict}=a;
+  const review=debate(a);
   const n = sign=>events.filter(x=>x.score===sign).length;
   const focus=events.find(x=>x.score!==0) || events[0];
   const direction=x=>x>50?'偏正':x<50?'偏负':'中性';
@@ -93,10 +95,13 @@ export function report(a) {
     '公告分 T = 50 + 50 × clip(Σ 每日净分 × 2^(−距截止日的交易日数 / 3))。半衰期为 3 个交易日。clip 将数值限制在 [−1,1]。',
     '盘面分 M = 50 + 50 × 三项因子的均值。三项分别为 MA20 偏离率 / 10%、五日收益率 / 5%、MACD 柱值 /（收盘价 × 1%），各自截断后为 '+factors.map(x=>x.toFixed(4)).join('、')+'。',
     '**综合指数 = 0.4 × '+fmt(T)+' + 0.6 × '+fmt(M)+' ≈ '+fmt(S)+'**。以未舍入值计算，达到 60 为偏强，不超过 40 为偏弱，其余为中性。盘面有连续观察值，公告较稀疏，因此给予盘面较高权重。',
-    '## 五、逐条核验',
+    '## 五、多空辩论',
+    review.source,
+    ...review.turns.map((turn,i)=>'**'+roles[i]+'**　'+turn),
+    '## 六、逐条核验',
     ['| 披露时间（北京） | 生效日 | 公告标题 | 规则 | 分值 | 生效日涨跌 |','|---|---|---|---|---:|---:|',...details].join('\n'),
     '重点公告原文 · '+focus.url,
-    '## 六、局限与复现',
+    '## 七、局限与复现',
     '这是历史快照的描述性指数。阈值和权重为课程实验设定，未经回测校准，不能解释为上涨概率。标题词典可能漏掉正文中的反转信息，公告存档覆盖有限，事后前复权与行情共振也会影响解释。仅供教学。',
     '在项目根目录运行 node frontend/fusion.mjs '+market.code+' '+last.date+'，使用 frontend/announcements.json 与 frontend/snapshot.json 复现。'
   ].join('\n\n')+'\n';

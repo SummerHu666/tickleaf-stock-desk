@@ -4,6 +4,12 @@
 
 运行 npm ci 和 npm start 后打开 http://127.0.0.1:4173/fusion.html 。历史快照默认使用公告采集日前最后一个已收盘交易日。可切换本地接口模式查询实时采集结果。无匹配公告时不输出双源指数。[在线综合研判](https://summerhu666.github.io/tickleaf-stock-desk/fusion.html?code=300750) 使用历史快照，支持宁德时代和贵州茅台。[查看宁德时代样例报告](./300750-2026-12-04-fusion.md)。
 
+## 多空辩论与公告事件图
+
+在「综合研判」查看三方观点。宁德时代、贵州茅台截至 2026-12-04 的两份样例为 ChatGPT 根据归档数据预生成的角色分析。只有输入证据匹配才复用，其他窗口标注为规则生成。观点不参与打分。点击 K 线标记可查看同日各公告和原始 PDF。生效日收益以昨收为基准，后 1 日和后 3 日均相对生效日收盘计算，不使用截止日以后的数据。事件图展示时间关联。
+
+可选本地推理：在 127.0.0.1:11434 启动兼容 OpenAI Chat Completions 的本地模型服务，设置 TICKLEAF_MODEL 环境变量后运行 node scripts/generate-debate.mjs 300750 2026-12-04。程序将同一证据依次传给多头、空头和综合分析师，后两轮会收到前面的发言。核对生成内容后重启服务或重新构建静态站。默认演示无需模型服务。
+
 # 叶脉行情 Tickleaf
 
 [打开交互式日线看板](https://summerhu666.github.io/tickleaf-stock-desk/?code=300750) · [公告存档](https://summerhu666.github.io/tickleaf-stock-desk/announcements.html?q=300750)

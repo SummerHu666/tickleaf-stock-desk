@@ -35,3 +35,30 @@ test('frozen reference, duplicate, after-close and future bars',()=>{
   assert.equal(analyze(market,news,'2026-12-02').T,50);
   assert.throws(()=>analyze(market,{...news,records:[]}));
 });
+
+import {debate,eventDays} from '../frontend/debate.js';
+
+test('debate follows matching evidence and report includes all three roles',()=>{
+  for(const code of ['300750','600519']){
+    const a=analyze(json('snapshot')[code],news);
+    assert.match(debate(a).source,/AI/);
+    assert.equal(debate(a).turns.length,3);
+    for(const role of ['多头分析师','空头分析师','综合分析师'])assert.ok(report(a).includes(role));
+    assert.match(debate({...a,events:a.events.slice(1)}).source,/规则/);
+  }
+  assert.match(debate(analyze(market,news,'2026-12-02')).source,/规则/);
+});
+
+test('event markers group by session and stop at the chosen cutoff',()=>{
+  const a=analyze(market,news);
+  const days=eventDays(a);
+  assert.equal(days.length,10);
+  const d=days.find(x=>x.bar.date==='2026-12-03');
+  assert.equal(d.items.length,4);
+  assert.equal(d.net,1);
+  assert.equal(d.next,205.02/211.65-1);
+  assert.equal(d.third,null);
+  assert.equal(eventDays(analyze(market,news,'2026-12-03')).at(-1).next,null);
+  const negative=eventDays({...a,events:[{...d.items[0],score:-1}]});
+  assert.equal(negative.at(-2).net,-1);
+});

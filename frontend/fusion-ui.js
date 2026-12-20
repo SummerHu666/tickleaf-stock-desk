@@ -1,3 +1,4 @@
+import {renderReview} from './event-chart.js';
 import {analyze,report} from './fusion.mjs';
 const pages=document.body.hasAttribute('data-pages');
 if(pages) document.querySelector('[value=live]').remove();
@@ -35,8 +36,7 @@ function display(a){
     div.innerHTML='<small>'+key+'</small><b style="color:'+c+'">'+n.toFixed(2)+'</b><div class="track"><div style="background:'+c+';width:'+n+'%"></div></div>';
     $('#metrics').append(div);
   }
-  const blocks=md.split('\n\n');
-  $('#reason').textContent=blocks[3]+' '+blocks[7];
+
   $('tbody').replaceChildren();
   for(const e of events){
     const row=$('tbody').insertRow();
@@ -46,6 +46,7 @@ function display(a){
   $('#save').disabled=false;
   $('#save').onclick=()=>saveFile(md,market.code+'-'+last.date+'-fusion.md','text/markdown;charset=utf-8');
   $('#result').hidden=false;
+  renderReview(a);
 }
 let request=0;
 async function run(){
