@@ -94,6 +94,7 @@ function show(data,source){
   const {name,code,bars}=data,b=bars.at(-1),c=change(bars);
   $('#name').textContent=name;
   $('#code').textContent=(code.startsWith('6')?'沪市 ':'深市 ')+code;
+  $('#fusion').href='./fusion.html?code='+code;
   $('#news').href=(pages?'./announcements.html':'/announcements')+'?q='+code;
   $('#price').textContent=fmt(b.close);$('#delta').textContent=c.value+'  '+c.percent;
   $('#price').className=$('#delta').className=c.cls;
