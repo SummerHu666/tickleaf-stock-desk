@@ -1,3 +1,19 @@
+# 第五阶段 · 交易决策与历史回测
+
+[打开策略回测](https://summerhu666.github.io/tickleaf-stock-desk/backtest.html?code=300750) · [切换贵州茅台](https://summerhu666.github.io/tickleaf-stock-desk/backtest.html?code=600519)
+
+安装 Node.js 22.13 或更高版本。在项目根目录依次运行 `npm ci`、`npm start`，然后打开 http://127.0.0.1:4173/backtest.html 。也可使用 Windows 启动脚本。点击交易行可追溯发出信号的日期与理由，导出 CSV 可核对逐日权益。
+
+- 固定样本为宁德时代、贵州茅台的腾讯证券前复权日线与巨潮资讯公告标题。回测区间为 2025-12-05 至 2026-12-04，共 242 个交易日。起点以前的数据供指标预热，区间开始时空仓。
+- 每日收盘用已生效公告与当日及以前的行情评分，沿用综合研判的 40% 文本与 60% 盘面权重。无公告时回测用文本中性分 50。多空观点只供解释。
+- 综合分达到 60 且空仓则买入，持仓时综合分不高于 40、较买价跌幅达到 8% 或涨幅达到 15% 则全部卖出，其他情况观望。下一交易日开盘模拟执行，末日信号无后续成交。
+- 策略和买入持有基准各从 100 万元开始。策略每次使用 80% 现金，基准首日开盘尽量满仓。均按 100 股取整，单边费用 0.1%，闲置资金无息。期末按收盘价估值，胜率只统计已平仓交易。最大回撤从初始资金和历次收盘权益的峰值计算。
+- 默认策略累计收益为宁德时代 −17.44%、贵州茅台 +5.64%，同期持有为 −45.31%、+9.77%。模拟未考虑停牌、涨跌停成交限制和滑点。小样本结果不能证明策略有效或保证收益。
+
+运行 `node --test` 执行测试，运行 `node scripts/replay.mjs` 输出两只股票的默认结果、参数对照、分段实验和文本消融实验。复现实验无需联网或重新采集。运行 `node scripts/pages.mjs` 构建静态站。
+
+如需另行采集，`node scripts/backtest-data.mjs` 将联网重建 frontend/history.json，`node scripts/snapshot.mjs` 会替换 frontend/snapshot.json。请保留原始快照用于复现，新数据需确保公告、行情与回测日期相匹配。
+
 # 第四阶段 · 场内外综合分析
 
 在项目根目录执行 `node frontend/fusion.mjs 300750 2026-12-04`，无需安装依赖即可用归档数据复现同名报告。执行 `node --test test/fusion.test.mjs` 测试核心模块。使用 Node.js 22.13 或更高版本。
@@ -53,4 +69,3 @@ npm start
 ## 源码与部署
 
 前端位于 `frontend/`，行情和公告后端位于 `backend/`。运行 `npm run build` 生成 ES Module Worker `dist/server/index.js`。Worker 的公告功能需要名为 `DB` 的 D1 绑定，迁移脚本位于 `drizzle/0000_announcements.sql`。本地版通过 `npm start` 使用 SQLite。
-

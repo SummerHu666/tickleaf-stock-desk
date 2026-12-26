@@ -27,6 +27,7 @@ function display(a){
   const links=document.querySelectorAll('header nav a');
   links[0].href='./?code='+market.code;
   links[1].href=(pages?'./announcements.html':'/announcements')+'?q='+market.code;
+  $('#replay').href='./backtest.html?code='+market.code;
   links[2].href='./fusion.html?code='+market.code;
   history.replaceState(null,'','?code='+market.code);
   $('#notice').textContent=market.name+' · '+market.code+'　'+a.first+' 至 '+last.date+'　'+events.length+' 条公告 · '+a.verdict;

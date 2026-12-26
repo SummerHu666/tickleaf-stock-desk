@@ -23,6 +23,7 @@ async function searchArchive(query, signal) {
 
 function show(record, item) {
   document.querySelectorAll(".ann-item").forEach(button => button.setAttribute("aria-pressed", String(button === item)));
+  get("replay").href="./backtest.html?code="+encodeURIComponent(record.code);
   get("fusion").href = "./fusion.html?code=" + encodeURIComponent(record.code);
   get("market").href = "./?code=" + encodeURIComponent(record.code);
   get("detail-meta").textContent = [record.code, record.company, clock(record.publishedAt), record.source].join("  ·  ");
