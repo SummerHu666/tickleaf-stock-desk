@@ -33,7 +33,7 @@ export function classify(title, body='') {
     shares:amounts.at(-1)};
 }
 
-export function analyze(market,news,asOf) {
+export function analyze(market,news,asOf,{allowEmpty=false}={}) {
   if (!market?.bars || !news?.records) throw Error('缺少行情或公告，请更换股票。');
   const limit = local(news.fetchedAt);
   if (asOf && !/^\d{4}-\d\d-\d\d$/.test(asOf)) throw Error('日期格式应为 YYYY-MM-DD');
@@ -53,7 +53,7 @@ export function analyze(market,news,asOf) {
       disclosed:local(r.publishedAt),date:bars[i].date,age:k-i,
       change:bars[i].close/bars[i-1].close-1});
   }
-  if(!events.length) throw Error('最近 10 个交易日没有可匹配公告，无法进行双源研判。');
+  if(!events.length && !allowEmpty) throw Error('最近 10 个交易日没有可匹配公告，无法进行双源研判。');
   events.sort((a,b)=>b.disclosed.localeCompare(a.disclosed));
   const daily = new Map();
   for(const e of events) daily.set(e.age,(daily.get(e.age)||0)+e.score);

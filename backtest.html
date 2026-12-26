@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略回测 · 叶脉行情</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./market.css"><link rel="stylesheet" href="./backtest.css">
+<script defer src="./echarts.min.js"></script><script type="module" src="./sim-ui.js"></script></head>
+<body data-pages><header><div class="wrap"><strong><i></i>叶脉行情</strong><nav><a id="market" href="./">行情看板</a><a id="news" href="./announcements.html">公司公告</a><a id="fusion" href="./fusion.html">综合研判</a><a class="on" href="./backtest.html">策略回测</a><a href="https://github.com/SummerHu666/tickleaf-stock-desk">项目源码 ↗</a></nav></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>策略回测</h1><small id="scope">历史模拟 · 收盘决策，次日开盘执行</small></div><button id="download" disabled>导出逐日记录 ↓</button></div>
+<div class="workspace">
+<form id="settings">
+<h3>策略参数 <button type="reset">恢复默认</button></h3>
+<label class="wide">研究标的<select name="symbol"><option value="300750">宁德时代　300750</option><option value="600519">贵州茅台　600519</option></select></label>
+<label class="wide">开始日期<input name="start" type="date" required></label>
+<label class="wide">结束日期<input name="end" type="date" required></label>
+<label>买入阈值<input name="buy" type="number" min="1" max="100" required></label>
+<label>卖出阈值<input name="sell" type="number" min="0" max="99" required></label>
+<label>止盈 %<input name="take" type="number" min="0.1" step="0.1" required></label>
+<label>止损 %<input name="stop" type="number" min="0.1" max="100" step="0.1" required></label>
+<label>入场仓位 %<input name="weight" type="number" min="1" max="100" required></label>
+<label>单边费用 %<input name="fee" type="number" min="0" max="2" step="0.01" required></label>
+<button class="wide run" disabled>运行回测</button>
+<small class="wide">初始资金 100 万元，按 100 股取整。空仓达到买入分入场，持仓降至卖出分或触发止盈止损离场，其余观望。</small>
+</form>
+<div class="output">
+<div role="status" id="message">正在读取归档数据…</div>
+<div id="results" hidden>
+<div id="metrics"></div>
+<div class="graph"><h3>累计收益率 <span><em>━ 融合策略</em>　<b>━ 买入持有</b></span></h3>
+<div id="equity"></div>
+<div id="decision"><div><small id="when"></small><strong id="signal"></strong></div><div id="why"></div><button id="latest">回到期末</button></div>
+</div>
+<div id="risk"></div>
+<div class="journal"><h3>交易记录 <small id="summary"></small></h3><div class="scroll"><table><thead><tr><th>信号日</th><th>执行日</th><th>动作</th><th>开盘价</th><th>股数</th><th>已实现盈亏</th><th>触发理由</th></tr></thead><tbody></tbody></table></div></div>
+</div></div></div>
+<details><summary>数据来源、计算口径与限制</summary>
+<p>腾讯证券前复权日线与巨潮资讯网历史标题。回测日期为 2025-12-05 至 2026-12-04，按已归档数据复现。公告在披露后的第一个开盘时点生效，回看 10 个交易日，半衰期 3 日。缺少公告时文本分取 50。综合分为文本分 × 40% 加盘面分 × 60%，盘面使用 MA20 偏离、五日收益和 MACD。AI 观点不参与下单。</p>
+<p>策略首日空仓，收盘判断相对入场价格的止损、止盈和评分，下一交易日开盘成交。基准首日开盘满仓买入，双方按成交金额收取同一费率。期末持仓按收盘价计值，未强制卖出。胜率只统计已平仓回合，最大回撤从含初始本金的净值峰值计算。</p>
+<p>事后整理的历史快照可能缺少公告，前复权价格与真实成交价有差异。模拟未单独建模税费、滑点、涨跌停无法成交等情况。跳空可导致实际损失超过止损线。仅供课程研究。</p></details>
+</main></body></html>
